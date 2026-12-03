@@ -1,0 +1,41 @@
+# Optimal configuration for Yelp-Tampa (Section 4.5 & 4.9)
+dataset_name: yelp_tampa
+data_dir: data/yelp_tampa
+output_dir: checkpoints/yelp_tampa
+
+sr_backbone: sasrec
+lm_name: TurkuNLP/gpt3-finnish-small
+hidden_size: 768
+sr_num_layers: 2
+sr_num_heads: 1
+pg_num_layers: 2
+pg_num_heads: 1
+dropout: 0.2
+
+max_seq_len: 100
+short_seq_len: 10
+max_exp_len: 20
+
+pretrain_epochs: 100
+prompt_tune_epochs: 100
+batch_size: 128
+eval_batch_size: 128
+lr_sr: 0.001
+lr_pg: 0.0001
+lr_eg: 0.0001
+weight_decay: 0.0
+patience: 10
+num_negatives: 1
+
+# Multi-task & contrastive learning hyper-parameters (Section 4.9)
+lambda_weight: 0.6             # optimal lambda for Yelp-Tampa
+gamma_weight: 0.1              # optimal gamma for Yelp-Tampa
+cl_temperature: 0.2
+mask_ratio: 0.2
+noise_std: 0.1
+
+num_intents: 256
+intent_cl_weight: 0.1
+seq_cl_weight: 0.1
+
+seed: 42

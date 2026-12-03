@@ -1,0 +1,40 @@
+# Lightweight quick-start configuration for synthetic demo data
+dataset_name: demo
+data_dir: data/demo
+output_dir: checkpoints/demo
+
+sr_backbone: sasrec
+lm_name: gpt2
+hidden_size: 768
+sr_num_layers: 2
+sr_num_heads: 1
+pg_num_layers: 2
+pg_num_heads: 1
+dropout: 0.2
+
+max_seq_len: 50
+short_seq_len: 10
+max_exp_len: 20
+
+pretrain_epochs: 5
+prompt_tune_epochs: 5
+batch_size: 32
+eval_batch_size: 32
+lr_sr: 0.001
+lr_pg: 0.0001
+lr_eg: 0.0001
+weight_decay: 0.0
+patience: 5
+num_negatives: 1
+
+lambda_weight: 0.5
+gamma_weight: 0.1
+cl_temperature: 0.2
+mask_ratio: 0.2
+noise_std: 0.1
+
+num_intents: 32
+intent_cl_weight: 0.1
+seq_cl_weight: 0.1
+
+seed: 42

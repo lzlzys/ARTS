@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arts-rec"
+version = "1.0.0"
+description = "ARTS: A General and Efficient Multi-Task Self-Prompt Framework for Explainable Sequential Recommendation (ACM TOIS 2025)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Zunlong Liu"},
+    {name = "Yang Xu"},
+    {name = "Gao Cong"},
+    {name = "Lei Zhu"},
+    {name = "Qinjun Qiu"},
+    {name = "Huaxiang Zhang"},
+]
+dependencies = [
+    "torch>=2.0.0",
+    "transformers>=4.35.0",
+    "numpy>=1.23.0",
+    "PyYAML>=6.0",
+    "tqdm>=4.65.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["arts*"]

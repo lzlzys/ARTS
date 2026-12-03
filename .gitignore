@@ -1,0 +1,44 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Checkpoints, logs, and downloaded datasets
+checkpoints/
+outputs/
+logs/
+runs/
+wandb/
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.log
+
+# Keep data folder structure but ignore raw/processed large datasets
+data/*
+!data/.gitkeep
+
+# Pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/

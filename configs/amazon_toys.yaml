@@ -1,0 +1,45 @@
+# Optimal configuration for Amazon-Toys (Section 4.5 & 4.9)
+dataset_name: amazon_toys
+data_dir: data/amazon_toys
+output_dir: checkpoints/amazon_toys
+
+# Model architecture
+sr_backbone: sasrec            # sasrec (ARTSS) | iclrec (ARTSI)
+lm_name: TurkuNLP/gpt3-finnish-small  # GPT-3 (Footnote 5) or gpt2
+hidden_size: 768
+sr_num_layers: 2
+sr_num_heads: 1
+pg_num_layers: 2
+pg_num_heads: 1
+dropout: 0.2
+
+# Sequence & explanation lengths
+max_seq_len: 100               # l_s during pre-training
+short_seq_len: 10              # l_t during prompt-tuning & online inference
+max_exp_len: 20                # BPE token limit for explanations
+
+# Training hyper-parameters
+pretrain_epochs: 100
+prompt_tune_epochs: 100
+batch_size: 128
+eval_batch_size: 128
+lr_sr: 0.001
+lr_pg: 0.0001
+lr_eg: 0.0001
+weight_decay: 0.0
+patience: 10
+num_negatives: 1
+
+# Multi-task & contrastive learning hyper-parameters (Section 4.9)
+lambda_weight: 0.4             # optimal lambda for Amazon-Toys
+gamma_weight: 0.1              # optimal gamma for Amazon-Toys
+cl_temperature: 0.2
+mask_ratio: 0.2
+noise_std: 0.1
+
+# ICLRec specific (used when sr_backbone == iclrec)
+num_intents: 256
+intent_cl_weight: 0.1
+seq_cl_weight: 0.1
+
+seed: 42
